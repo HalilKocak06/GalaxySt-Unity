@@ -7,6 +7,9 @@ public class PlayerMovements : MonoBehaviour
     [SerializeField] float xClampRange = 5f;
     [SerializeField] float yClampRange = 5f;
     [SerializeField] float controlRollFactor = 20f;
+    [SerializeField] float controlPitchFactor = 18f;
+    [SerializeField] float rotationSpeed = 10f;
+
     Vector2 movement;
 
     // Update is called once per frame
@@ -32,8 +35,13 @@ public class PlayerMovements : MonoBehaviour
 
     public void ProcessRotation()
     {
-        Quaternion targetRotation = Quaternion.Euler(0f, 0f, -controlRollFactor * movement.x);
-        transform.localRotation = targetRotation;
+        float pitch = -controlRollFactor * movement.y;
+        float roll = -controlRollFactor * movement.x;
+
+        Quaternion targetRotation = Quaternion.Euler(pitch, 0f, roll);
+        transform.localRotation = Quaternion.Lerp(transform.localRotation, targetRotation, rotationSpeed * Time.deltaTime);
+
+
     }
 
     public void OnMove(InputValue value)
